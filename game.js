@@ -29,12 +29,15 @@
     if (game.food) put(game.food, 'food');
     game.snake.forEach((c, i) => put(c, i ? 'a-body' : 'a-head'));
     game.cpu.forEach((c, i) => put(c, i ? 'b-body' : 'b-head'));
+    (game.hit || []).forEach((c) => put(c, 'hit'));
     cells.forEach((el, i) => (el.className = 'cell ' + cls[i]));
     set('[data-score-you]', pad(game.score));
     set('[data-score-cpu]', pad(game.cpuScore));
     set('[data-len-you]', game.snake.length);
     set('[data-len-cpu]', game.cpu.length);
     document.body.dataset.state = game.status === 'playing' ? 'playing' : game.status;
+    if (game.status === 'over') set('[data-headline]', game.reason === 'collision' ? 'Head-on collision' : 'Game over');
+    if (game.status === 'over' && game.reason === 'collision') set('[data-sub]', 'Both snakes are out.');
     if (game.status === 'over') set('[data-winner]', MESSAGES[L.winner(game)]);
   }
 

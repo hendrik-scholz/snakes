@@ -86,31 +86,90 @@
     return true;
   }
 
+  const ORDER = [DIRS.up, DIRS.right, DIRS.down, DIRS.left];
+
+  // Deterministic CPU move: first step of a BFS shortest path to the food (neighbour order up/right/down/left).
+  // Returns the next head cell, or null when every neighbour is blocked.
+  function cpuMove(state) {
+    const head = state.cpu[0];
+    const blocked = new Set();
+    state.barriers.forEach((c) => blocked.add(key(c)));
+    state.snake.forEach((c) => blocked.add(key(c)));
+    state.cpu.slice(0, -1).forEach((c) => blocked.add(key(c))); // tail vacates
+    const free = (c) => inBounds(c) && !blocked.has(key(c));
+    const nbrs = (c) => ORDER.map((d) => ({ x: c.x + d.x, y: c.y + d.y })).filter(free);
+    const first = nbrs(head);
+    if (!first.length) return null;
+    if (state.food) {
+      const seen = new Set([key(head)]);
+      const queue = first.map((c) => ({ c, step: c }));
+      first.forEach((c) => seen.add(key(c)));
+      for (let i = 0; i < queue.length; i++) {
+        const { c, step: st } = queue[i];
+        if (same(c, state.food)) return st;
+        for (const n of nbrs(c)) {
+          if (seen.has(key(n))) continue;
+          seen.add(key(n));
+          queue.push({ c: n, step: st });
+        }
+      }
+      const dist = (c) => Math.abs(c.x - state.food.x) + Math.abs(c.y - state.food.y);
+      return first.reduce((best, c) => (dist(c) < dist(best) ? c : best));
+    }
+    return first[0];
+  }
+
   function step(state) {
     if (state.status === 'over') return state;
     if (state.queue.length) state.dir = state.queue.shift();
     const head = state.snake[0];
     const next = { x: head.x + state.dir.x, y: head.y + state.dir.y };
-    const eating = state.food && same(next, state.food);
+    const userEats = !!state.food && same(next, state.food);
     // The tail cell is vacated this tick unless the snake grows.
-    const body = eating ? state.snake : state.snake.slice(0, -1);
+    const body = userEats ? state.snake : state.snake.slice(0, -1);
     const crash =
       !inBounds(next) ||
       state.barriers.some((c) => same(c, next)) ||
-      state.cpu.some((c) => same(c, next)) ||
       body.some((c) => same(c, next));
     if (crash) {
       state.status = 'over';
       state.crashed = true;
+      state.reason = 'crash';
       return state;
     }
-    state.snake.unshift(next);
-    if (eating) {
-      state.score += 1;
+    const cpuNext = cpuMove(state);
+    if (!cpuNext) {
+      state.status = 'over';
+      state.reason = 'stuck';
+      return state;
+    }
+    const cpuEats = !!state.food && same(cpuNext, state.food);
+    const userNew = [next, ...(userEats ? state.snake : state.snake.slice(0, -1))];
+    const cpuNew = [cpuNext, ...(cpuEats ? state.cpu : state.cpu.slice(0, -1))];
+    const hit = [];
+    if (cpuNew.some((c) => same(c, next))) hit.push({ ...next });
+    if (userNew.some((c) => same(c, cpuNext)) && !hit.some((c) => same(c, cpuNext))) hit.push({ ...cpuNext });
+    if (hit.length) {
+      // Bodies advance without growing; nobody scores.
+      state.snake = userNew;
+      state.cpu = cpuNew;
+      if (userEats) state.snake.pop();
+      if (cpuEats) state.cpu.pop();
+      state.status = 'over';
+      state.reason = 'collision';
+      state.hit = hit;
+      return state;
+    }
+    state.snake = userNew;
+    state.cpu = cpuNew;
+    if (userEats) state.score += 1;
+    if (cpuEats) state.cpuScore += 1;
+    if (userEats || cpuEats) {
       state.food = spawnFood(state, state.rng);
-      if (!state.food) state.status = 'over';
-    } else {
-      state.snake.pop();
+      if (!state.food) {
+        state.status = 'over';
+        state.reason = 'full';
+      }
     }
     return state;
   }
@@ -122,7 +181,7 @@
     return 'draw';
   }
 
-  const api = { N, DIRS, createGame, queueTurn, step, spawnFood, placeBarriers, winner };
+  const api = { N, DIRS, createGame, queueTurn, step, cpuMove, spawnFood, placeBarriers, winner };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SnakesLogic = api;
 })(typeof window !== 'undefined' ? window : globalThis);
