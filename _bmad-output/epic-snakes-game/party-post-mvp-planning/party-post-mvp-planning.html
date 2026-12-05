@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Keepsake: After the MVP</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #232b36; --text: #e6edf3; --dim: #8b96a5;
+    --a: #3fb950; --b: #f0883e; --food: #ff5d73;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: var(--bg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 80px; }
+  header { text-align: center; padding: 48px 0 8px; }
+  header .kicker { color: var(--dim); letter-spacing: .18em; text-transform: uppercase; font-size: 12px; }
+  h1 { margin: 8px 0 4px; font-size: clamp(28px, 6vw, 44px); letter-spacing: -.02em; }
+  header p { color: var(--dim); margin: 0; }
+
+  .arena { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin: 28px 0 8px; padding: 10px; }
+  .arena svg { width: 100%; height: auto; display: block; }
+  .arena .cap { text-align: center; color: var(--dim); font-size: 13px; padding: 4px 0 2px; }
+
+  .roster { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px 0 8px; }
+  .chip { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+          background: var(--panel); border: 1px solid var(--line); font-size: 14px; }
+  .chip small { color: var(--dim); }
+
+  h2 { margin: 44px 0 14px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+
+  .turn { display: flex; gap: 12px; margin: 14px 0; opacity: 0; transform: translateY(10px);
+          animation: rise .5s ease forwards; }
+  .turn .av { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+              font-size: 22px; background: var(--panel); border: 2px solid var(--c); }
+  .turn .bubble { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c);
+                  border-radius: 4px 12px 12px 12px; padding: 9px 14px; }
+  .turn .who { font-weight: 700; font-size: 14px; color: var(--c); }
+  .turn .who small { color: var(--dim); font-weight: 400; margin-left: 6px; }
+  .turn p { margin: 2px 0 0; }
+  .turn ol { margin: 6px 0 0 18px; padding: 0; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .turn:nth-child(1){animation-delay:.05s}.turn:nth-child(2){animation-delay:.12s}.turn:nth-child(3){animation-delay:.19s}
+  .turn:nth-child(4){animation-delay:.26s}.turn:nth-child(5){animation-delay:.33s}.turn:nth-child(6){animation-delay:.4s}
+  .turn:nth-child(7){animation-delay:.47s}.turn:nth-child(8){animation-delay:.54s}.turn:nth-child(9){animation-delay:.61s}
+  .turn:nth-child(n+10){animation-delay:.68s}
+
+  .sofia{--c:#58a6ff}.amelia{--c:#3fb950}.john{--c:#d29922}.mary{--c:#bc8cff}
+  .sally{--c:#ff7b9c}.winston{--c:#39c5cf}.clio{--c:#f0883e}
+
+  .takeaways { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 6px 20px 14px; }
+  .takeaways li { margin: 10px 0; }
+  .takeaways b { color: var(--a); }
+  .steps { display: grid; gap: 10px; counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; }
+  .steps li { counter-increment: s; background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+              padding: 10px 14px 10px 48px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 12px; top: 9px; width: 26px; height: 26px;
+                      border-radius: 7px; background: var(--a); color: #04210c; font-weight: 800; display: grid; place-items: center; }
+  .quote { margin: 28px 0 0; text-align: center; color: var(--dim); font-style: italic; }
+  footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .turn { animation: none; opacity: 1; transform: none; }
+    .arena svg * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Party Keepsake · 2026-12-05</div>
+  <h1>After the MVP</h1>
+  <p>Seven people, one frozen board, and a question: what do we build next?</p>
+</header>
+
+<div class="arena" aria-hidden="true">
+<svg viewBox="0 0 640 200" role="img">
+  <defs>
+    <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#232b36" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="200" fill="#0d1117"/>
+  <rect width="640" height="200" fill="url(#g)"/>
+  <!-- barriers -->
+  <g fill="#30363d"><rect x="140" y="40" width="20" height="20"/><rect x="460" y="140" width="20" height="20"/>
+    <rect x="300" y="60" width="20" height="20"/><rect x="220" y="140" width="20" height="20"/><rect x="520" y="40" width="20" height="20"/></g>
+  <!-- food -->
+  <rect x="310" y="100" width="20" height="20" rx="10" fill="#ff5d73">
+    <animate attributeName="opacity" values="1;.35;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Snake A -->
+  <g fill="#3fb950">
+    <rect x="0" y="100" width="20" height="20" rx="4"><animate attributeName="x" values="-120;290;290" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="100" width="20" height="20" rx="4" opacity=".85"><animate attributeName="x" values="-140;270;270" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="100" width="20" height="20" rx="4" opacity=".7"><animate attributeName="x" values="-160;250;250" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="100" width="20" height="20" rx="4" opacity=".55"><animate attributeName="x" values="-180;230;230" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+  </g>
+  <!-- Snake B -->
+  <g fill="#f0883e">
+    <rect x="0" y="100" width="20" height="20" rx="4"><animate attributeName="x" values="760;350;350" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="100" width="20" height="20" rx="4" opacity=".85"><animate attributeName="x" values="780;370;370" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="100" width="20" height="20" rx="4" opacity=".7"><animate attributeName="x" values="800;390;390" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="100" width="20" height="20" rx="4" opacity=".55"><animate attributeName="x" values="820;410;410" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+  </g>
+  <!-- the near miss -->
+  <text x="320" y="170" text-anchor="middle" fill="#8b96a5" font-size="13" font-family="system-ui">
+    near miss?
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.7;.85;1" dur="5s" repeatCount="indefinite"/>
+  </text>
+</svg>
+<div class="cap">Head-on, both die, and then the board just sits there. That was the problem on the table.</div>
+</div>
+
+<div class="roster">
+  <span class="chip">🎯 Sofia <small>Product Owner</small></span>
+  <span class="chip">💻 Amelia <small>Builder</small></span>
+  <span class="chip">📋 John <small>Product Manager</small></span>
+  <span class="chip">📊 Mary <small>Business Analyst</small></span>
+  <span class="chip">🎨 Sally <small>UX Designer</small></span>
+  <span class="chip">🏗️ Winston <small>Architect</small></span>
+  <span class="chip">🎭 Clio <small>Creative Director</small></span>
+</div>
+
+<h2>The conversation</h2>
+
+<div class="turn sofia"><div class="av">🎯</div><div class="bubble"><div class="who">Sofia<small>Product Owner</small></div>
+<p>Before anything new, there's a story already on the backlog: tidy dead code, close test gaps, add a screen reader. It's the cheapest thing on the board, so I'd slot it first.</p></div></div>
+
+<div class="turn amelia"><div class="av">💻</div><div class="bubble"><div class="who">Amelia<small>Builder</small></div>
+<p>Agreed, and it's the only item with acceptance criteria I can already test. Everything else is a wish right now.</p></div></div>
+
+<div class="turn john"><div class="av">📋</div><div class="bubble"><div class="who">John<small>Product Manager</small></div>
+<p>What's the MVP <em>for</em>? There's no score in the README, no win or lose screen, and a head-on collision just kills both snakes. Who actually wins?</p></div></div>
+
+<div class="turn mary"><div class="av">📊</div><div class="bubble"><div class="who">Mary<small>Business Analyst</small></div>
+<p>We have no evidence anyone's played it twice. Before we build "next", someone should watch five people play and see whether they hit restart or close the tab.</p></div></div>
+
+<div class="turn sally"><div class="av">🎨</div><div class="bubble"><div class="who">Sally<small>UX Designer</small></div>
+<p>Both snakes die, the game stops, and the player stares at a frozen board. No "you lost", no "tie", no reason to press R. That's the empty state, and it's the first thing I'd design.</p></div></div>
+
+<div class="turn winston"><div class="av">🏗️</div><div class="bubble"><div class="who">Winston<small>System Architect</small></div>
+<p>Cheap to do. <code>game-logic.js</code> is pure rules with tests, so a score or outcome is a few lines there. The real fork is the computer snake: a deterministic opponent gets solved after about three games.</p></div></div>
+
+<div class="turn amelia"><div class="av">💻</div><div class="bubble"><div class="who">Amelia<small>Builder</small></div>
+<p>Then the thing to build is difficulty. A speed ramp is a one-line change. Smarter or dumber snake behavior is a real story.</p></div></div>
+
+<div class="turn clio"><div class="av">🎭</div><div class="bubble"><div class="who">Clio<small>Creative Director</small></div>
+<p>Everyone in this room wants to add stuff. What's the <em>feeling</em> of this game? Two snakes racing for one piece of food is a duel, and the best part of a duel is the near miss. Make the head-on collision a moment, not a crash.</p></div></div>
+
+<div class="turn john"><div class="av">📋</div><div class="bubble"><div class="who">John<small>Product Manager</small></div>
+<p>Poetic, but I can't put a metric on "a moment".</p></div></div>
+
+<div class="turn clio"><div class="av">🎭</div><div class="bubble"><div class="who">Clio<small>Creative Director</small></div>
+<p>Then measure whether the player says "again" out loud.</p></div></div>
+
+<div class="turn sally"><div class="av">🎨</div><div class="bubble"><div class="who">Sally<small>UX Designer</small></div>
+<p>Honestly, that's a fair metric. It's restart rate.</p></div></div>
+
+<div class="turn mary"><div class="av">📊</div><div class="bubble"><div class="who">Mary<small>Business Analyst</small></div>
+<p>It's a <em>proxy</em> for the metric. I'll take it, but I'd still want the five-person watch session first.</p></div></div>
+
+<div class="turn winston"><div class="av">🏗️</div><div class="bubble"><div class="who">Winston<small>System Architect</small></div>
+<p>Hold on. If you add a score, you have to decide what a collision means for it. Is that a tie? Does the longer snake win? That's a rules decision, and it comes before any UI.</p></div></div>
+
+<div class="turn sofia"><div class="av">🎯</div><div class="bubble"><div class="who">Sofia<small>Product Owner</small></div>
+<p>Then my order is:</p>
+<ol><li>The tidy story.</li><li>An outcome and score story: the rules decision and the end screen.</li><li>Difficulty, only after we've seen it played.</li></ol>
+<p>Anything else I'd park: two-player on one keyboard, mobile controls and sound go in the "not yet" pile.</p></div></div>
+
+<div class="turn john"><div class="av">📋</div><div class="bubble"><div class="who">John<small>Product Manager</small></div>
+<p>Fine, but I'm adding a non-goal in writing: no new modes until the single duel is fun.</p></div></div>
+
+<div class="turn clio"><div class="av">🎭</div><div class="bubble"><div class="who">Clio<small>Creative Director</small></div>
+<p>I'll keep my near-miss idea and sneak it in under the end screen. I'm not dropping it.</p></div></div>
+
+<h2>What came out of it</h2>
+<div class="takeaways">
+  <ol class="steps">
+    <li><b>Tidy story first.</b> Dead code, test gaps and the screen reader. Small, testable, already on the backlog.</li>
+    <li><b>Outcome and score.</b> Decide the collision rules in <code>game-logic.js</code>, then build the end screen with win, lose or tie and a restart prompt.</li>
+    <li><b>Difficulty last.</b> Only after watching real people play.</li>
+  </ol>
+  <ul>
+    <li><b>Non-goal:</b> no new modes until the single duel is fun.</li>
+    <li><b>Parked:</b> two-player on one keyboard, mobile controls, sound.</li>
+    <li><b>Still open:</b> tie or longer-snake-wins? How to measure "fun"? Is a five-person observation session worth it?</li>
+  </ul>
+</div>
+
+<p class="quote">"Make the head-on collision a moment, not a crash." — Clio</p>
+
+<footer>Snakes · party mode · 2026-12-05</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snakes – Layout 3: Immersive Board</title><link rel="stylesheet" href="board.css"><style>
+body{--a:#b8f35a;--b:#ff6b35;--food:#fff;--barrier:#5a4fcf;--hit:#fff;--hit-ring:#ff3860;
+ background:#07060f;color:#f1efff;font-family:system-ui,sans-serif;height:100vh;overflow:hidden;display:grid;place-items:center}
+.board{height:min(100vh,100vw);width:min(100vh,100vw);background:radial-gradient(circle at 50% 40%,#1a1740,#07060f 75%);
+ background-image:radial-gradient(circle at 50% 40%,#1a1740,#07060f 75%),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+ background-size:auto,5% 5%,5% 5%;box-shadow:0 0 0 3px #5a4fcf,0 0 60px #5a4fcf66 inset}
+.cell.food{filter:drop-shadow(0 0 6px #fff)}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;z-index:6;
+ padding:6px 12px;border-radius:99px;background:#07060fb3;backdrop-filter:blur(4px);font-size:.85rem;pointer-events:none}
+.hud b{font-variant-numeric:tabular-nums;font-size:1.05rem}.hud .y{color:var(--a)}.hud .c{color:var(--b)}
+.hud .btns{display:flex;gap:6px;pointer-events:auto}
+.hud button{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff33;border-radius:99px;padding:2px 10px;cursor:pointer}
+.overlay{background:#07060fb3;backdrop-filter:blur(3px)}.overlay>div{background:#1a1740;border:1px solid #5a4fcf;box-shadow:0 0 40px #5a4fcf66}
+.overlay.over h2{color:var(--hit-ring)}
+.mockbar{bottom:auto;top:auto;bottom:0}
+</style></head><body>
+<div class="board" id="b" role="img" aria-label="Game board">
+ <div class="hud"><span><span class="y">YOU <b data-score-you>00</b></span> &nbsp;·&nbsp; <span class="c">CPU <b data-score-cpu>00</b></span></span>
+  <span class="btns"><button onclick="dispatchEvent(new KeyboardEvent('keydown',{key:'p'}))"><kbd>P</kbd> Pause</button><button onclick="dispatchEvent(new KeyboardEvent('keydown',{key:'r'}))"><kbd>R</kbd> Restart</button></span></div>
+ <div class="overlay start"><div><h2>Snakes</h2><p>Press an <kbd>arrow key</kbd> to start</p></div></div>
+ <div class="overlay paused"><div><h2>Paused</h2><p>Press <kbd>P</kbd> to resume</p></div></div>
+ <div class="overlay over"><div><h2>Snakes collided</h2><p>Both snakes are out.</p><p style="margin-top:8px">Press <kbd>R</kbd> to restart</p></div></div>
+</div><div class="mockbar">Mockup state: <button data-set="start">Start</button><button data-set="playing">Playing</button><button data-set="paused">Paused</button><button data-set="over">Game over</button> · keys P / R / arrows also work</div>
+<script src="board.js"></script><script>initMock(document.getElementById('b'))</script></body></html>
