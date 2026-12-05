@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snakes – Layout 1: Arcade Cabinet</title><link rel="stylesheet" href="board.css"><style>
+body{--a:#3ddc84;--b:#ff9f43;--food:#ff4d6d;--barrier:#6b7280;--hit:#fff;--hit-ring:#ff4d6d;
+ background:#10131a;color:#e8ecf4;font-family:system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px 16px 56px}
+.cab{width:min(92vw,calc(100vh - 150px),620px)}
+.score{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.score h1{font-size:1.1rem;letter-spacing:.35em;text-transform:uppercase;color:#9aa4b8}
+.chip{display:flex;gap:8px;align-items:center;font-weight:700;font-size:1.3rem}
+.chip i{width:14px;height:14px;border-radius:3px;background:var(--a)} .chip.cpu i{background:var(--b)}
+.chip small{font-size:.7rem;color:#9aa4b8;font-weight:600;letter-spacing:.1em}
+.board{background:#171c26;border:6px solid #3b4558;border-radius:6px;box-shadow:0 0 0 2px #0008,0 20px 50px #0009}
+.overlay{background:#10131acc}.overlay>div{background:#1e2533;border:1px solid #3b4558}
+.overlay.over h2{color:var(--hit-ring)}
+.keys{display:flex;justify-content:space-between;margin-top:12px;color:#9aa4b8;font-size:.9rem}
+</style></head><body>
+<main class="cab">
+ <header class="score"><div class="chip"><i></i><small>YOU</small><span data-score-you>00</span></div><h1>Snakes</h1><div class="chip cpu"><span data-score-cpu>00</span><small>CPU</small><i></i></div></header>
+ <div class="board" id="b" role="img" aria-label="Game board">
+  <div class="overlay start"><div><h2>Ready?</h2><p>Press an <kbd>arrow key</kbd> to start</p></div></div>
+  <div class="overlay paused"><div><h2>Paused</h2><p>Press <kbd>P</kbd> to resume</p></div></div>
+  <div class="overlay over"><div><h2>Snakes collided</h2><p>Both snakes are out.</p><p style="margin-top:8px">Press <kbd>R</kbd> to restart</p></div></div>
+ </div>
+ <footer class="keys"><span><kbd>↑ ↓ ← →</kbd> Steer</span><span><kbd>P</kbd> Pause</span><span><kbd>R</kbd> Restart</span></footer>
+</main><div class="mockbar">Mockup state: <button data-set="start">Start</button><button data-set="playing">Playing</button><button data-set="paused">Paused</button><button data-set="over">Game over</button> · keys P / R / arrows also work</div>
+<script src="board.js"></script><script>initMock(document.getElementById('b'))</script></body></html>
