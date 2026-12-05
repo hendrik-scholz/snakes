@@ -77,7 +77,7 @@
   // Queue a turn by direction name. Reverse and repeated headings are ignored; extras beyond the cap are dropped.
   function queueTurn(state, name) {
     const d = DIRS[name];
-    if (!d || state.status === 'over') return false;
+    if (!d || state.status === 'over' || state.status === 'paused') return false;
     if (state.queue.length >= MAX_QUEUE) return false;
     const ref = state.queue.length ? state.queue[state.queue.length - 1] : state.dir;
     if (same(d, ref)) return false;
@@ -120,7 +120,7 @@
   }
 
   function step(state) {
-    if (state.status === 'over') return state;
+    if (state.status === 'over' || state.status === 'paused') return state;
     if (state.queue.length) state.dir = state.queue.shift();
     const head = state.snake[0];
     const next = { x: head.x + state.dir.x, y: head.y + state.dir.y };
@@ -174,6 +174,14 @@
     return state;
   }
 
+  // Playing <-> paused. Ignored at start and game over. Returns true when the status changed.
+  function togglePause(state) {
+    if (state.status === 'playing') state.status = 'paused';
+    else if (state.status === 'paused') state.status = 'playing';
+    else return false;
+    return true;
+  }
+
   // 'user' | 'cpu' | 'draw'
   function winner(state) {
     if (state.score > state.cpuScore) return 'user';
@@ -181,7 +189,7 @@
     return 'draw';
   }
 
-  const api = { N, DIRS, createGame, queueTurn, step, cpuMove, spawnFood, placeBarriers, winner };
+  const api = { N, DIRS, createGame, queueTurn, step, togglePause, cpuMove, spawnFood, placeBarriers, winner };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SnakesLogic = api;
 })(typeof window !== 'undefined' ? window : globalThis);

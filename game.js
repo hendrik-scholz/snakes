@@ -35,6 +35,7 @@
     set('[data-score-cpu]', pad(game.cpuScore));
     set('[data-len-you]', game.snake.length);
     set('[data-len-cpu]', game.cpu.length);
+    document.querySelector('[data-pause]').disabled = game.status !== 'playing' && game.status !== 'paused';
     document.body.dataset.state = game.status === 'playing' ? 'playing' : game.status;
     if (game.status === 'over') set('[data-headline]', game.reason === 'collision' ? 'Head-on collision' : 'Game over');
     if (game.status === 'over' && game.reason === 'collision') set('[data-sub]', 'Both snakes are out.');
@@ -50,12 +51,40 @@
     render();
   }
 
+  function togglePause() {
+    if (!L.togglePause(game)) return;
+    if (game.status === 'paused') {
+      clearInterval(timer);
+      timer = null;
+    } else {
+      timer = setInterval(tick, TICK_MS);
+    }
+    render();
+  }
+
+  function restart() {
+    clearInterval(timer);
+    timer = null;
+    set('[data-sub]', '');
+    set('[data-winner]', '');
+    game = L.createGame();
+    render();
+  }
+
   window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = String(e.key || '').toLowerCase();
+    if (k === 'p' || k === 'r') {
+      if (e.repeat) return;
+      e.preventDefault();
+      if (k === 'p') togglePause();
+      else restart();
+      return;
+    }
     const dir = KEYS[e.key];
     if (!dir) return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
-    if (game.status === 'over') return;
+    if (game.status === 'over' || game.status === 'paused') return;
     L.queueTurn(game, dir);
     if (game.status === 'start') {
       game.status = 'playing';
@@ -63,6 +92,9 @@
       render();
     }
   });
+
+  document.querySelector('[data-pause]').addEventListener('click', togglePause);
+  document.querySelector('[data-restart]').addEventListener('click', restart);
 
   build();
   game = L.createGame();

@@ -246,3 +246,40 @@ test('INV-2: seeded full games keep one object per cell except hit cells', () =>
     }
   }
 });
+
+test('REQ-14/18: pause freezes both snakes and ignores turns; resume continues from the frozen tick', () => {
+  const g = fresh();
+  g.status = 'playing';
+  L.step(g);
+  assert.ok(L.togglePause(g));
+  assert.strictEqual(g.status, 'paused');
+  const frozen = JSON.stringify([g.snake, g.cpu, g.score, g.cpuScore, g.queue]);
+  L.step(g);
+  assert.strictEqual(L.queueTurn(g, 'down'), false);
+  assert.strictEqual(JSON.stringify([g.snake, g.cpu, g.score, g.cpuScore, g.queue]), frozen);
+  assert.ok(L.togglePause(g));
+  assert.strictEqual(g.status, 'playing');
+  const head = g.snake[0];
+  L.step(g);
+  assert.strictEqual(g.snake[0].x, head.x + 1);
+});
+
+test('REQ-14: pause is ignored at start and game over', () => {
+  const g = fresh();
+  assert.strictEqual(L.togglePause(g), false);
+  assert.strictEqual(g.status, 'start');
+  g.status = 'over';
+  assert.strictEqual(L.togglePause(g), false);
+  assert.strictEqual(g.status, 'over');
+});
+
+test('REQ-15: a new game has start status, zero scores and its own barriers and food', () => {
+  const a = L.createGame(seeded(1));
+  a.status = 'over';
+  a.score = 3;
+  const b = L.createGame(seeded(2));
+  assert.strictEqual(b.status, 'start');
+  assert.strictEqual(b.score + b.cpuScore, 0);
+  assert.strictEqual(b.barriers.length, 5);
+  assert.notDeepStrictEqual(a.barriers, b.barriers);
+});
