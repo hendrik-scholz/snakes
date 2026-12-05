@@ -1,0 +1,8 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Tidy the Snakes game: dead code, test gaps, and a screen-reader result"
+description = "Remove dead code, close three test gaps, and let screen readers hear the game result."
+risk = "low"
+references = ["epic — _bmad-output/epic-snakes-game/epic-snakes-game-retrospective.md, findings 1, 5, 7, 8"]
+refine = true
