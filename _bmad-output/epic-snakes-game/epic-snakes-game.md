@@ -11,6 +11,7 @@ companions:
 after: []
 refined: true
 risk: medium
+status: done
 ---
 
 # A player races a computer snake to one food item
@@ -93,3 +94,4 @@ None set: hobby project.
 - Assumption: a static page in plain HTML, CSS, and JS, reusing `board.css`; tick speed, start positions, and computer-snake pathing are build decisions.
 - Assumption: EXPERIENCE.md defaults stand: start length 3, one queued turn per tick, auto-pause on window blur, minimum cell 14 px.
 - Assumption: hobby stakes, so no specialist offers (John, Winston) and no OKRs.
+- Decision: 2026-12-05 — epic closed. The user played the page and confirmed all four `Done when` checks pass (collision and winner, pause/resume/restart, colours and no scrolling, Layout 2 on desktop and narrow). Retro open items (blur auto-pause, queue cap of two vs. the one-turn note, cleanup ticket) are not blocking.

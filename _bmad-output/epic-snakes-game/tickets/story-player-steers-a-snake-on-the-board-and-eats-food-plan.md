@@ -3,7 +3,7 @@ title: 'Player steers a snake on the board and eats food'
 type: feature
 ticket: '1'
 created: '2026-12-05'
-status: built
+status: done
 baseline_revision: '93eddfa69877e5c5a6b0207be7cba8a81deba0fd'
 route: full
 route_source: auto

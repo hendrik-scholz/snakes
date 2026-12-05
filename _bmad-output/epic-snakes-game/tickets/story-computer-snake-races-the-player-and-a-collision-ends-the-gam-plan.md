@@ -3,7 +3,7 @@ title: 'Computer snake races the player and a collision ends the game'
 type: feature
 ticket: '2'
 created: '2026-12-05'
-status: built
+status: done
 baseline_revision: 'ab3dfc0121fad6e442aabc72da962f858ea638d5'
 route: full
 route_source: auto

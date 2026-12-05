@@ -3,7 +3,7 @@ title: 'Player pauses and restarts the game'
 type: feature
 ticket: '3'
 created: '2026-12-05'
-status: built
+status: done
 baseline_revision: '411aa39277d0c414de6e328a4f83ab113a7f2c45'
 route: oneshot
 route_source: auto
