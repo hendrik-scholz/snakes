@@ -9,6 +9,8 @@ A browser-based, two-snake take on the classic Snake game. You steer one snake w
 - **Barriers:** five single-cell blocks are placed randomly at the start of each game, in addition to the walls.
 - **Collisions:** if the two snakes collide, both die and the game ends immediately.
 
+<img src="board.png" width="640">
+
 ## Controls
 
 | Key | Action |
